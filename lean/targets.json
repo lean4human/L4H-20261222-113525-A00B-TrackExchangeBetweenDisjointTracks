@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00B-TrackExchangeBetweenDisjointTracks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd",
+      "source": {
+        "revision": "c51c58f37f7819c4812a90c62c92cced328b2f25",
+        "path": "README.md",
+        "sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, pages 3 and 4, second sufficient track exchange",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "In the disjoint-track exchange let the first track be split at $x$ into segments toward $a_1,a_2$, and the second at $y$ into segments from $b_1,b_2$ to $y$. Let two expanded site paths join $a_i$ to $b_i$ using neither exchange track. Suppose for each index the three consecutive pieces meet only at their prescribed junctions. Let the unit-weight joining path from $y$ to $x$ meet these pieces only at $x,y$ and avoid each expanded site path. If the total weight of the six pieces equals $2c$, adjoining the joining path gives two simple cycles. Their total weight is $2c+2e(Q)$, so one exceeds $c$.",
+          "title": "Track exchange between disjoint tracks",
+          "value": "The proposed Lean statement records disjointness at each junction and the total weight of both glued cycles."
+        },
+        "zh": {
+          "statement": "在不相交轨道的交换中，第一条轨道在 $x$ 处分成通往 $a_1,a_2$ 的两段，第二条轨道在 $y$ 处分成从 $b_1,b_2$ 通往 $y$ 的两段。设两条展开站点路各自连接 $a_i$ 与 $b_i$，并且均不使用交换轨道。对每个下标，三个连续的路段仅在指定衔接点相交。设从 $y$ 到 $x$ 的单位权重连路只在 $x,y$ 与这些段相交，并避开两条展开站点路。若六段总权重为 $2c$，则接上连路得到两个简单圈，总权重为 $2c+2e(Q)$，故一个圈的权重大于 $c$。",
+          "title": "不相交轨道之间的交换",
+          "value": "Lean 命题保留各衔接点的相交限制与两个拼接圈的总权重。"
+        }
+      }
+    }
+  }
 }
