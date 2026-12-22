@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd",
-      "source": {
-        "revision": "c51c58f37f7819c4812a90c62c92cced328b2f25",
-        "path": "README.md",
-        "sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, pages 3 and 4, second sufficient track exchange",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "In the disjoint-track exchange let the first track be split at $x$ into segments toward $a_1,a_2$, and the second at $y$ into segments from $b_1,b_2$ to $y$. Let two expanded site paths join $a_i$ to $b_i$ using neither exchange track. Suppose for each index the three consecutive pieces meet only at their prescribed junctions. Let the unit-weight joining path from $y$ to $x$ meet these pieces only at $x,y$ and avoid each expanded site path. If the total weight of the six pieces equals $2c$, adjoining the joining path gives two simple cycles. Their total weight is $2c+2e(Q)$, so one exceeds $c$.",
@@ -35,7 +23,43 @@
           "title": "不相交轨道之间的交换",
           "value": "Lean 命题保留各衔接点的相交限制与两个拼接圈的总权重。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The joining path has at least one edge. The two expanded paths may share parts with each other since each cycle is checked independently.",
+        "correspondence": {
+          "conclusion": "Each glued route is a simple cycle and at least one has weight strictly above the common upper bound.",
+          "correspondence": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+          "definitions": "The common joining path contributes its edge weights separately in both cycles.",
+          "hypotheses": "The specified pieces only meet at intended junctions, the joining path avoids their interiors, and the six piece weights sum to twice the bound.",
+          "reviewer": "site-review-RfnN8jHYH4ff6dzXBYZ95m_dK5wwbJTZaL-LS6v5yTc",
+          "scope": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+          "source_statement": "Each glued route is a simple cycle and at least one has weight strictly above the common upper bound."
+        },
+        "dependencies": "Pairwise piece intersections and the endpoint restrictions justify each concatenation.",
+        "domains": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+        "evidence": {
+          "audit_sha256": "8ad9650cc59024a51dbec85cb704d5903e4dc9723423ffcb3d45d822847648ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f77131e39424a400266357110b019130ada313df13631742f5783f8ebe54037e"
+        },
+        "nonvacuity": "Take six distinct vertices and use direct unit edges for each specified path to get two four-edge cycles.",
+        "preparer": "site-publication-c51c58f37f7819c4812a90c62c92cced328b2f25",
+        "reviewer": "site-review-RfnN8jHYH4ff6dzXBYZ95m_dK5wwbJTZaL-LS6v5yTc",
+        "source_sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
+        "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, pages 3 and 4, second sufficient track exchange",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "c51c58f37f7819c4812a90c62c92cced328b2f25",
+        "sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24"
+      },
+      "state": "ready",
+      "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd"
     }
   }
 }
