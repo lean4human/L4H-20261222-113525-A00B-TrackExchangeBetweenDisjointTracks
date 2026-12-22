@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At least one of $D_1,D_2$ thus has weight greater than $c$, contrary to (1).",
+      "id": "source-claim",
+      "lean_fragment": "(∀ i, exchangeCycle G (vertices i) (weights i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c51c58f37f7819c4812a90c62c92cced328b2f25",
+  "reading": {
+    "en": {
+      "contribution": "The proposed Lean statement records disjointness at each junction and the total weight of both glued cycles.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "How can an exchange use disjoint endpoint tracks?",
+      "statement": "In the disjoint-track exchange let the first track be split at $x$ into segments toward $a_1,a_2$, and the second at $y$ into segments from $b_1,b_2$ to $y$. Let two expanded site paths join $a_i$ to $b_i$ using neither exchange track. Suppose for each index the three consecutive pieces meet only at their prescribed junctions. Let the unit-weight joining path from $y$ to $x$ meet these pieces only at $x,y$ and avoid each expanded site path. If the total weight of the six pieces equals $2c$, adjoining the joining path gives two simple cycles. Their total weight is $2c+2e(Q)$, so one exceeds $c$.",
+      "title": "Track exchange between disjoint tracks"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留各衔接点的相交限制与两个拼接圈的总权重。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "端点轨道不相交时如何进行交换？",
+      "statement": "在不相交轨道的交换中，第一条轨道在 $x$ 处分成通往 $a_1,a_2$ 的两段，第二条轨道在 $y$ 处分成从 $b_1,b_2$ 通往 $y$ 的两段。设两条展开站点路各自连接 $a_i$ 与 $b_i$，并且均不使用交换轨道。对每个下标，三个连续的路段仅在指定衔接点相交。设从 $y$ 到 $x$ 的单位权重连路只在 $x,y$ 与这些段相交，并避开两条展开站点路。若六段总权重为 $2c$，则接上连路得到两个简单圈，总权重为 $2c+2e(Q)$，故一个圈的权重大于 $c$。",
+      "title": "不相交轨道之间的交换"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00B-TrackExchangeBetweenDisjointTracks",
+  "review_scope": {
+    "boundary_cases": "The joining path has at least one edge. The two expanded paths may share parts with each other since each cycle is checked independently.",
+    "correspondence": {
+      "conclusion": "Each glued route is a simple cycle and at least one has weight strictly above the common upper bound.",
+      "correspondence": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+      "definitions": "The common joining path contributes its edge weights separately in both cycles.",
+      "hypotheses": "The specified pieces only meet at intended junctions, the joining path avoids their interiors, and the six piece weights sum to twice the bound.",
+      "reviewer": "site-review-RfnN8jHYH4ff6dzXBYZ95m_dK5wwbJTZaL-LS6v5yTc",
+      "scope": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+      "source_statement": "Each glued route is a simple cycle and at least one has weight strictly above the common upper bound."
+    },
+    "dependencies": "Pairwise piece intersections and the endpoint restrictions justify each concatenation.",
+    "domains": "Two expanded paths connecting the distinct paired endpoints in the disjoint-track exchange.",
+    "nonvacuity": "Take six distinct vertices and use direct unit edges for each specified path to get two four-edge cycles.",
+    "preparer": "site-publication-c51c58f37f7819c4812a90c62c92cced328b2f25",
+    "reviewer": "site-review-RfnN8jHYH4ff6dzXBYZ95m_dK5wwbJTZaL-LS6v5yTc",
+    "source_sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
+    "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, pages 3 and 4, second sufficient track exchange",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "c51c58f37f7819c4812a90c62c92cced328b2f25",
+    "sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24"
+  },
+  "source_digest": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
+  "sources": {
+    "README.md": {
+      "sha256": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\nimport Mathlib.Data.Int.Basic\nimport Mathlib.Data.Set.Basic\n\n/-- A nonempty path is recorded by its interior vertices and edge weights.\nThe endpoints are supplied separately. -/\nstructure ExchangePiece (V : Type) where\n  interior : List V\n  weights : List ℤ\n\ndef exchangeVertices {V : Type} (a b : V) (p : ExchangePiece V) : List V :=\n  a :: (p.interior ++ [b])\n\ndef exchangeEdgeChain {V : Type} (G : V → V → ℤ → Prop) (vs : List V)\n    (weights : List ℤ) : Prop :=\n  weights.length + 1 = vs.length ∧\n    ∀ e ∈ (vs.zip (vs.drop 1)).zip weights, G e.1.1 e.1.2 e.2\n\ndef exchangePath {V : Type} (G : V → V → ℤ → Prop) (a b : V)\n    (p : ExchangePiece V) : Prop :=\n  (exchangeVertices a b p).Nodup ∧\n    exchangeEdgeChain G (exchangeVertices a b p) p.weights\n\ndef exchangeCycle {V : Type} (G : V → V → ℤ → Prop) (vs : List V)\n    (weights : List ℤ) : Prop :=\n  3 ≤ weights.length ∧ vs.head? = vs.getLast? ∧\n    vs.dropLast.Nodup ∧ exchangeEdgeChain G vs weights\n\ndef exchangeMeetOnly {V : Type} (p q : List V) (a : V) : Prop :=\n  ∀ x, x ∈ p → x ∈ q → x = a\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (G : V → V → ℤ → Prop) (x y : V)\n    (a b : Fin 2 → V) (T R U : Fin 2 → ExchangePiece V) (Q : ExchangePiece V)\n    (c : ℤ),\n    ([x, y, a 0, a 1, b 0, b 1] : List V).Nodup →\n    exchangePath G y x Q →\n    (∀ i, exchangePath G x (a i) (T i) ∧\n      exchangePath G (a i) (b i) (R i) ∧ exchangePath G (b i) y (U i)) →\n    (∀ i, exchangeMeetOnly (exchangeVertices x (a i) (T i))\n      (exchangeVertices (a i) (b i) (R i)) (a i)) →\n    (∀ i, exchangeMeetOnly (exchangeVertices (a i) (b i) (R i))\n      (exchangeVertices (b i) y (U i)) (b i)) →\n    (∀ i v, v ∈ exchangeVertices x (a i) (T i) →\n      v ∉ exchangeVertices (b i) y (U i)) →\n    (∀ i, exchangeMeetOnly (exchangeVertices x (a i) (T i))\n      (exchangeVertices y x Q) x) →\n    (∀ i, exchangeMeetOnly (exchangeVertices (b i) y (U i))\n      (exchangeVertices y x Q) y) →\n    (∀ i v, v ∈ exchangeVertices (a i) (b i) (R i) →\n      v ∉ exchangeVertices y x Q) →\n    (∀ w ∈ Q.weights, w = 1) →\n    (T 0).weights.sum + (T 1).weights.sum + (R 0).weights.sum + (R 1).weights.sum +\n      (U 0).weights.sum + (U 1).weights.sum = 2 * c →\n    let vertices := fun i =>\n      x :: ((T i).interior ++ [a i] ++ (R i).interior ++ [b i] ++\n        (U i).interior ++ [y] ++ Q.interior ++ [x])\n    let weights := fun i => (T i).weights ++ (R i).weights ++ (U i).weights ++ Q.weights\n    (∀ i, exchangeCycle G (vertices i) (weights i)) ∧\n      (weights 0).sum + (weights 1).sum = 2 * c + 2 * (Q.weights.length : ℤ) ∧\n      ∃ i, c < (weights i).sum\n",
+    "state": "preparing",
+    "target_digest": "6cb16dc5bdcdeab4bd6b42db1a1938f686f5ec3371351ccdaa7292c1d5ff6dbd"
+  },
+  "target_id": "proposition"
+}

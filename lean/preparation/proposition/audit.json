@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each circuit contains at least four edges even when all four segments are single edges.",
+      "clause": "source-claim",
+      "conclusion": "Both cycles are simple. Their weights sum to twice the reference value plus twice the connector length.",
+      "definitions": "Each path segment records internal vertices separately from the endpoints and weights.",
+      "dependencies": "The sum counts each return edge twice and counts shared site path edges with their multiplicities.",
+      "hypotheses": "Successive segments meet only at the prescribed endpoints. The connector runs from y back to x and has unit weights.",
+      "nonvacuity": "Two internally disjoint length three paths and one return edge of unit weight work with reference value three.",
+      "quantifiers": "Two indexed paths through four distinct sites are quantified with the shared connector and its two endpoints.",
+      "scope_and_credit": "Pages three and four use the disjoint-track exchange with the stipulated sufficient weight identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f77131e39424a400266357110b019130ada313df13631742f5783f8ebe54037e",
+  "repository": "lean4human/L4H-20261222-113525-A00B-TrackExchangeBetweenDisjointTracks",
+  "reviewer_operation": "site-review-RfnN8jHYH4ff6dzXBYZ95m_dK5wwbJTZaL-LS6v5yTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Two indexed paths through four distinct sites are quantified with the shared connector and its two endpoints. Each path segment records internal vertices separately from the endpoints and weights. Successive segments meet only at the prescribed endpoints. The connector runs from y back to x and has unit weights. Both cycles are simple. Their weights sum to twice the reference value plus twice the connector length.",
+  "source_digest": "efe43ee14875f397884a21dd1babcaa470afc43e89a85b082d3827838d0ddd24",
+  "target_id": "proposition"
+}
